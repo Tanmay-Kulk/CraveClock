@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* CraveClock — Vibrant-Minimalist + glass over ambient clock */
+:root {
+  --surface: #f9f7f3;
+  --foreground: #2d3748;
+  --muted: #718096;
+  --brand-primary: #2c7a7b;
+  --brand-primary-hover: #285e61;
+  --brand-accent: #d97757;
+  --brand-accent-hover: #c4634a;
+  --on-brand: #ffffff;
+
+  --glass-bg: rgb(250 250 249 / 0.9);
+  --stage-padding: 2.5rem;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-on-brand: var(--on-brand);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ── Background layer: analog clock (z-0, subtle but readable) ── */
+.crave-analog-clock-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(92vmin, 42rem);
+  height: min(92vmin, 42rem);
+  opacity: 0.18;
+}
+
+.crave-analog-clock-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.crave-clock-face {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.crave-clock-tick {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.crave-clock-hand-hour,
+.crave-clock-hand-minute {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.crave-clock-hand-hour {
+  stroke-width: 4.5;
+}
+
+.crave-clock-hand-minute {
+  stroke-width: 3;
+}
+
+.crave-clock-hand-second {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.crave-clock-hub {
+  fill: currentColor;
+}
+
+/* ── Hero highlights ── */
+.crave-hero-brand {
+  color: var(--brand-primary);
+  font-weight: 800;
+}
+
+.crave-hero-rescue {
+  color: var(--brand-accent);
+  font-weight: 800;
+}
+
+/* ── Page canvas (neutral 60%) ── */
+.crave-page-canvas {
+  background-color: var(--surface);
+}
+
+/* ── Content layer: glassmorphism (z-10) ── */
+.crave-glass {
+  border: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 6px -1px rgb(45 55 72 / 0.07),
+    0 10px 24px -6px rgb(45 55 72 / 0.1);
+}
+
+.crave-stage-shell {
+  border-radius: 1.5rem;
+  padding: var(--stage-padding);
+  transition: all 500ms ease;
+}
+
+.crave-ui-card {
+  border-radius: 1.5rem;
+}
+
+.crave-stage-shell,
+.crave-ui-card {
+  border: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 6px -1px rgb(45 55 72 / 0.07),
+    0 10px 24px -6px rgb(45 55 72 / 0.1);
+}
+
+.crave-label {
+  color: var(--brand-primary);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.crave-input {
+  border: 1px solid rgb(214 211 209 / 0.9);
+  background: rgb(255 255 255 / 0.85);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.crave-input:focus {
+  border-color: var(--brand-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(44 122 123 / 0.2);
+}
+
+.crave-choice-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .crave-stage-shell {
+    --stage-padding: 3rem;
+  }
+}
