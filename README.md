@@ -1,32 +1,355 @@
 # CraveClock
 
-**Stop debating dinner.** CraveClock is a mood-aware meal companion that layers a live analog clock behind a calm, glass UI—then uses AI to recommend what to cook or where to eat nearby.
+<p align="center">
+  <strong>Tired of deciding what to eat? CraveClock has come to your rescue.</strong>
+</p>
 
-Built as a full-stack demo product: multi-step wizard, daily usage credits, Google Gemini recommendations, and Google Places store/restaurant search.
+<p align="center">
+  A mood-aware, time-aware meal companion with a live ambient analog clock, glassmorphism UI, and AI-powered recommendations.
+</p>
+
+<p align="center">
+  <!-- Optional badges — uncomment and update when live -->
+  <!-- <a href="YOUR_LIVE_DEMO_URL">Live Demo</a> · -->
+  <!-- <a href="YOUR_VIDEO_URL">Watch Demo</a> · -->
+  <a href="#getting-started">Run Locally</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#demo-video">Demo Video</a>
+</p>
 
 ---
 
-## Why CraveClock?
+## Table of contents
 
-- **Decision fatigue** — “What should I eat?” is a daily problem, especially late in the day.
-- **Time-aware mood** — Step 1 suggests a craving based on the time of day; users can refine it in plain English.
-- **Cook or dine out** — One flow for home cooking (prep time + recipe) and one for nearby restaurants.
-- **Distinctive UI** — Vibrant-minimal palette, glassmorphism cards, and a subtle ticking analog clock in the background (stone hands + live red second hand).
+1. [The problem](#the-problem)
+2. [The solution](#the-solution)
+3. [Demo video](#demo-video)
+4. [Screenshots](#screenshots)
+5. [How it works](#how-it-works)
+6. [Key features](#key-features)
+7. [Design & UX](#design--ux)
+8. [Tech stack](#tech-stack)
+9. [Architecture](#architecture)
+10. [Project structure](#project-structure)
+11. [Getting started](#getting-started)
+12. [Environment variables](#environment-variables)
+13. [API reference](#api-reference-flask)
+14. [What to commit](#what-to-commit-to-github)
+15. [Deployment (planned)](#deployment-planned)
+16. [Troubleshooting](#troubleshooting)
+17. [Roadmap & author](#roadmap--author)
 
 ---
 
-## Features
+## The problem
 
-| Area | What it does |
-|------|----------------|
-| **6-step wizard** | Mood → dietary preference → cook vs dine → recipe or restaurants → review & feedback |
-| **Ambient analog clock** | Full-viewport background clock (~13% opacity), updates every second |
-| **AI recommendations** | Gemini generates meal name, rationale, prep time, and ingredients (Flask API) |
-| **Find ingredients** | Geocoded grocery search near a city, state, or ZIP |
-| **Find restaurants** | Restaurant search biased to the user’s location |
-| **Daily credits** | Per-browser user ID; limited AI recommendations per day (SQLite) |
-| **Feedback** | Star rating + optional text stored in the database |
-| **Accessible choices** | Emoji + labels for dietary and path options (not color-only) |
+### Decision fatigue around food
+
+Most people face the same question several times a day: **“What should I eat?”** That sounds simple, but in practice it drains mental energy—especially in the evening, when you are tired, hungry, and juggling work, family, or study.
+
+Common pain points:
+
+| Pain point | What users experience |
+|------------|------------------------|
+| **Too many options** | Delivery apps, recipes, and restaurants create endless scrolling without a clear answer. |
+| **Context is ignored** | Generic suggestions do not account for *how you feel*, *how much time you have*, or *dietary needs*. |
+| **Split decisions** | “Cook or order out?” is often a second debate after choosing *what* to eat. |
+| **Friction after deciding** | Even with a meal in mind, finding ingredients or a nearby place adds another layer of work. |
+| **Forgettable tools** | Many food apps feel transactional; nothing signals *your moment in the day*. |
+
+### Why existing tools fall short
+
+Recipe sites assume you already know what you want. Restaurant apps optimize for discovery, not **mood**. AI chatbots can suggest meals but rarely guide a **structured journey** from feeling → diet → cook vs. dine → actionable next step (recipe + stores or restaurants nearby).
+
+### What we set out to build
+
+**CraveClock** treats meal choice as a **guided, time-aware experience**—not a search box. It combines:
+
+- A **calm, distinctive interface** (ambient clock + glass cards) so the product feels memorable on a portfolio or LinkedIn post.
+- A **six-step wizard** that narrows choices without overwhelming the user.
+- **Real integrations** (Google Gemini + Google Places) so recommendations and location search are demonstrably functional—not mock UI.
+
+---
+
+## The solution
+
+**CraveClock** is a full-stack web application that:
+
+1. **Reads your context** — time of day (implicit mood), free-text cravings, dietary preference, and prep time or dine-out intent.
+2. **Recommends with AI** — Gemini generates a meal name, rationale, prep time, and ingredient list aligned with your inputs.
+3. **Helps you act** — find grocery stores for ingredients or restaurants near a city, state, or ZIP.
+4. **Closes the loop** — star rating and written feedback stored for product learning.
+
+The experience is built around a **Vibrant-Minimalist** design language: warm neutrals and readable slate text for reading, teal for trust and primary actions, coral for appetite-driven highlights—over a **live analog clock** that ticks softly in the background so the app feels alive without stealing focus from content.
+
+---
+
+## Demo video
+
+> **Add your video here** after you upload to YouTube, LinkedIn, Loom, or Google Drive (public link).
+
+### Option A — Clickable thumbnail (recommended)
+
+Replace `YOUR_VIDEO_URL` and add a thumbnail image at `docs/screenshots/video-thumbnail.png`.
+
+```markdown
+[![Watch the CraveClock demo](./docs/screenshots/video-thumbnail.png)](YOUR_VIDEO_URL)
+```
+
+**Your link:**
+
+🔗 **Demo video:** [Paste your video URL here](YOUR_VIDEO_URL)
+
+---
+
+### Option B — Embedded YouTube
+
+Replace `YOUR_YOUTUBE_VIDEO_ID` with the ID from `https://www.youtube.com/watch?v=YOUR_YOUTUBE_VIDEO_ID`
+
+<!-- Uncomment when ready:
+[![CraveClock demo](https://img.youtube.com/vi/YOUR_YOUTUBE_VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=YOUR_YOUTUBE_VIDEO_ID)
+-->
+
+---
+
+### Option C — Direct link only
+
+| Platform | Link |
+|----------|------|
+| YouTube / Loom / Drive | [Add link](YOUR_VIDEO_URL) |
+| LinkedIn post | [Add link](YOUR_LINKEDIN_POST_URL) |
+
+**Suggested video outline (30–60 seconds):**
+
+1. Hero + ambient clock  
+2. Step 1 mood (time-based suggestion)  
+3. Step 2 dietary choice with icons  
+4. AI recommendation OR dine-out path  
+5. Store/restaurant results  
+6. Review screen  
+
+---
+
+## Screenshots
+
+> **How to add screenshots:** Save PNG or JPG files under `docs/screenshots/` using the filenames below, then commit and push. GitHub will render them automatically.
+
+Create the folder if it does not exist:
+
+```bash
+mkdir -p docs/screenshots
+```
+
+---
+
+### 1. Hero & ambient clock
+
+*Landing view: tagline, CraveClock branding, subtle ticking clock in the background.*
+
+![CraveClock hero and ambient clock](./docs/screenshots/01-hero-ambient-clock.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/01-hero-ambient-clock.png
+  Capture: Full viewport, hero text visible, clock faintly visible behind glass UI.
+-->
+
+---
+
+### 2. Usage tracker & progress
+
+*Daily AI credits and wizard progress bar.*
+
+![Usage tracker and progress](./docs/screenshots/02-credits-progress.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/02-credits-progress.png
+-->
+
+---
+
+### 3. Step 1 — Mood
+
+*Time-based mood suggestion and craving input (e.g. spicy quick-pick).*
+
+![Step 1 Mood](./docs/screenshots/03-step-mood.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/03-step-mood.png
+-->
+
+---
+
+### 4. Step 2 — Dietary preferences
+
+*Accessible emoji labels: vegetarian, non-veg, etc.*
+
+![Step 2 Dietary](./docs/screenshots/04-step-dietary.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/04-step-dietary.png
+-->
+
+---
+
+### 5. Step 3 — Cook at home (prep time + AI)
+
+*Preparation slider, CraveForm, and dine-out card.*
+
+![Step 3 Cook or dine](./docs/screenshots/05-step-cook-dine.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/05-step-cook-dine.png
+-->
+
+---
+
+### 6. Step 4 — AI recipe & ingredients
+
+*Generated recipe, checklist, and find stores flow.*
+
+![Step 4 Recipe output](./docs/screenshots/06-step-recipe.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/06-step-recipe.png
+-->
+
+---
+
+### 7. Step 4 — Nearby grocery stores (split view)
+
+*Shopping list + store results after location search.*
+
+![Nearby grocery stores](./docs/screenshots/07-step-grocery-stores.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/07-step-grocery-stores.png
+-->
+
+---
+
+### 8. Step 5 — Restaurants
+
+*Restaurant search by city, state, or ZIP.*
+
+![Step 5 Restaurants](./docs/screenshots/08-step-restaurants.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/08-step-restaurants.png
+-->
+
+---
+
+### 9. Step 6 — Review & feedback
+
+*Star rating and feedback form.*
+
+![Step 6 Review](./docs/screenshots/09-step-review.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/09-step-review.png
+-->
+
+---
+
+### 10. Mobile view (optional)
+
+*Responsive layout on phone width.*
+
+![CraveClock mobile](./docs/screenshots/10-mobile-hero.png)
+
+<!--
+  ADD SCREENSHOT: docs/screenshots/10-mobile-hero.png
+-->
+
+---
+
+## How it works
+
+### User journey (6 steps)
+
+```text
+┌──────────┐    ┌──────────┐    ┌───────────────┐    ┌─────────────────────┐
+│ 1. Mood  │───▶│ 2. Diet  │───▶│ 3. Time /     │───▶│ 4. Recipe (cook)   │
+│          │    │          │    │    Dine out   │    │    OR skip to 5      │
+└──────────┘    └──────────┘    └───────┬───────┘    └──────────┬──────────┘
+                                          │                        │
+                         Dine out chosen  │                        │
+                                          ▼                        ▼
+                                 ┌────────────────┐    ┌─────────────────┐
+                                 │ 5. Restaurants │    │ 6. Review       │
+                                 └────────┬───────┘    └─────────────────┘
+                                          │
+                                          └──────────────────▶ 6. Review
+```
+
+| Step | Name | What happens |
+|------|------|----------------|
+| **1** | Mood | Hour-of-day suggestion (e.g. dinner cravings); user refines in plain text or quick-pick (e.g. spicy). |
+| **2** | Dietary | Vegan, vegetarian, non-vegetarian, or any—emoji + label, auto-advance on select. |
+| **3** | Cook or dine | Prep-time slider + **Get AI Recommendation** (Gemini), or **Find a Place to Dine Out**. |
+| **4** | Recipe | Meal name, rationale, ingredients, instructions; optional **Find Ingredients Nearby** (Places + geocoding). |
+| **5** | Restaurants | Location search; list with map links; **Finish & review**. |
+| **6** | Review | 1–5 stars + optional feedback stored in SQLite. |
+
+### Layered UI (clock + glass)
+
+| Layer | Z-index | Role |
+|-------|---------|------|
+| **Ambient analog clock** | 0 | Full-viewport background; low opacity; stone hour/minute hands, red second hand. |
+| **Content (glass cards)** | 10 | `stone-50/90` + `backdrop-blur-md` for WCAG-friendly readability over the clock. |
+
+### Anonymous usage credits
+
+Each browser gets a stable UUID (`X-CraveClock-User-Id`). A daily limit (default **10**) applies to AI recommendations so the demo can be shared publicly without unlimited API spend.
+
+---
+
+## Key features
+
+### Product
+
+- **Time-aware mood detection** — Morning, lunch, dinner, and late-night cravings inferred from local time.
+- **AI meal recommendations** — Gemini (`gemini-2.5-flash`) returns structured meal data and ingredient lists.
+- **Dual paths** — Home cooking with prep-time constraint vs. dine-out restaurant discovery.
+- **Location-aware search** — Geocoding + Google Places Text Search with fallbacks for grocery and restaurant types.
+- **Feedback loop** — Post-flow rating and comments persisted for iteration.
+
+### Engineering
+
+- **Full-stack separation** — Next.js UI; Flask REST API; clear JSON contracts.
+- **Type-safe frontend** — TypeScript, Zod schemas, Zustand for wizard state.
+- **Smooth transitions** — Framer Motion between wizard steps.
+- **Accessible choices** — Icons/emojis paired with text (not color-only).
+
+---
+
+## Design & UX
+
+### Vibrant-Minimalist palette
+
+| Token | Hex | Usage |
+|-------|-----|--------|
+| Surface | `#F9F7F3` | Page background (warm off-white) |
+| Text | `#2D3748` | Headings and body (slate, not pure black) |
+| Primary (teal) | `#2C7A7B` | Primary buttons, labels, links |
+| Highlight (coral) | `#D97757` | “Rescue” hero text, appetite CTAs |
+| On-brand white | `#FFFFFF` | Text on teal/coral buttons |
+
+### Iconography (accessibility)
+
+| Meaning | Icon |
+|---------|------|
+| Vegetarian / plant-forward | 🌿 |
+| Non-vegetarian | 🍖 |
+| Spicy mood | 🔥 |
+| Home cooking | 🍳 |
+| Dining out | 🍽️ |
+
+### UX principles
+
+- **60% neutral / 30% secondary / 10% accent** — calm reading surface, teal chrome, coral only where appetite action matters.
+- **Soft shadows** on cards instead of heavy borders.
+- **Bold UI type** on labels and buttons for legibility over glass + clock texture.
 
 ---
 
@@ -34,37 +357,42 @@ Built as a full-stack demo product: multi-step wizard, daily usage credits, Goog
 
 | Layer | Technology |
 |-------|------------|
-| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Zustand |
-| **Backend** | Python 3, Flask, Flask-CORS, SQLite |
-| **AI** | Google Gemini (`gemini-2.5-flash` via `google-generativeai`) |
-| **Places** | Google Places API (New) Text Search + Geocoding API |
-| **Optional Next routes** | Vercel AI SDK routes under `src/app/api/` (`decide-dish`, `places`) |
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript |
+| **Styling** | Tailwind CSS 4, custom CSS variables in `globals.css` |
+| **Motion** | Framer Motion |
+| **Client state** | Zustand |
+| **Forms / validation** | React Hook Form, Zod (schemas) |
+| **Backend** | Python 3, Flask, Flask-CORS |
+| **Database** | SQLite (`backend/craveclock.db`) |
+| **AI** | Google Gemini via `google-generativeai` |
+| **Maps & places** | Google Places API (New) + Geocoding API |
+| **Optional** | Next.js routes `/api/decide-dish`, `/api/places` (Vercel AI SDK) |
 
 ---
 
 ## Architecture
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│  Browser (Next.js on localhost:3000 or Vercel in production) │
-│  • Wizard UI, glass cards, ambient clock                     │
-│  • Calls Flask via NEXT_PUBLIC_FLASK_API_URL                 │
-└───────────────────────────┬─────────────────────────────────┘
-                            │ HTTPS / JSON
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Flask API (localhost:5000 or Render in production)          │
-│  • /api/recommend, /api/find-stores, credits, feedback       │
-│  • SQLite (craveclock.db)                                    │
-└───────────────────────────┬─────────────────────────────────┘
-                            │
-              ┌─────────────┴─────────────┐
-              ▼                           ▼
-     Google Gemini API          Google Places + Geocoding
+┌──────────────────────────────────────────────────────────────────┐
+│  Next.js (Vercel or localhost:3000)                               │
+│  • pages, components, AmbientMoodClock, MultiStepForm               │
+│  • flask-api.ts → NEXT_PUBLIC_FLASK_API_URL                       │
+└────────────────────────────┬─────────────────────────────────────┘
+                             │ REST + X-CraveClock-User-Id
+                             ▼
+┌──────────────────────────────────────────────────────────────────┐
+│  Flask (Render or localhost:5000)                                 │
+│  • recommend · find-stores · credits · feedback                   │
+│  • SQLite persistence                                             │
+└────────────────────────────┬─────────────────────────────────────┘
+                             │
+               ┌─────────────┴─────────────┐
+               ▼                           ▼
+      Google Gemini API            Google Places + Geocoding
 ```
 
-**Local development:** two processes (Next + Flask).  
-**Production (planned):** Next.js on **Vercel**, Flask on **Render** (or similar)—see [Deployment](#deployment-planned) below.
+**Local dev:** run Flask and `npm run dev` in parallel.  
+**Production (planned):** frontend on **Vercel**, API on **Render** — deploy backend first, then set `NEXT_PUBLIC_FLASK_API_URL`.
 
 ---
 
@@ -72,76 +400,66 @@ Built as a full-stack demo product: multi-step wizard, daily usage credits, Goog
 
 ```text
 gastronomy-navigator/
+├── docs/
+│   └── screenshots/          # ← Add your README images & video thumbnail here
+├── public/                   # Static assets
 ├── src/
-│   ├── app/                 # Next.js pages, globals.css, API routes
-│   ├── components/          # UI, wizard steps, ambient clock, hero
-│   ├── hooks/               # Credits, gastronomy store, live clock
-│   └── lib/                 # Flask client, schemas, utilities
+│   ├── app/                  # layout, page, globals.css, API routes
+│   ├── components/           # UI, steps, clock, hero, forms
+│   ├── hooks/                # credits, store, live clock
+│   └── lib/                  # Flask client, schemas, utils
 ├── backend/
-│   ├── app.py               # Flask API (main backend)
-│   ├── init_db.py           # Create SQLite schema (run once)
-│   ├── requirements.txt     # Python dependencies
-│   ├── DATABASE.md          # Schema documentation
-│   └── .env.example         # Backend env template
-├── public/                  # Static assets
-├── .env.local.example       # Root env template (copy → .env.local)
-├── package.json             # Next.js dependencies
-└── README.md                # This file
+│   ├── app.py                # Flask application
+│   ├── init_db.py            # SQLite bootstrap
+│   ├── requirements.txt
+│   └── DATABASE.md
+├── .env.local.example
+├── package.json
+└── README.md
 ```
 
 ---
 
-## Prerequisites
+## Getting started
 
-- **Node.js** 20+ and **npm**
-- **Python** 3.10+ and **pip**
-- **Google Cloud** project with:
-  - [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) (Gemini)
-  - [Places API (New)](https://console.cloud.google.com/apis/library/places.googleapis.com)
-  - [Geocoding API](https://console.cloud.google.com/apis/library/geocoding-backend.googleapis.com)
+### Prerequisites
 
----
+- Node.js **20+** and npm  
+- Python **3.10+** and pip  
+- Google Cloud APIs enabled: **Generative Language**, **Places (New)**, **Geocoding**
 
-## Getting started (local)
-
-### 1. Clone the repository
+### 1. Clone
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gastronomy-navigator.git
-cd gastronomy-navigator
+git clone https://github.com/YOUR_USERNAME/CraveClock.git
+cd CraveClock
 ```
 
-### 2. Environment variables
+> Replace `YOUR_USERNAME` with your GitHub username after you publish.
+
+### 2. Environment
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-Edit `.env.local` and set your real API keys. Never commit `.env.local`.
+Fill in real API keys in `.env.local` (never commit this file).
 
-| Variable | Required | Used by |
-|----------|----------|---------|
-| `GOOGLE_GEMINI_API_KEY` | Yes | Flask — meal recommendations |
-| `GOOGLE_PLACES_API_KEY` | Yes | Flask — stores & restaurants |
-| `NEXT_PUBLIC_FLASK_API_URL` | Yes (prod) | Next — defaults to `http://127.0.0.1:5000` locally |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | No | Next `/api/decide-dish` only |
-| `DAILY_AI_CREDIT_LIMIT` | No | Flask — default `10` |
-
-### 3. Backend (Flask)
+### 3. Backend
 
 ```bash
 cd backend
 pip install -r requirements.txt
 python check_deps.py
-python init_db.py          # only when craveclock.db does not exist yet
+python init_db.py          # only if craveclock.db does not exist
 python app.py
 ```
 
-API runs at **http://127.0.0.1:5000**.
+Runs at **http://127.0.0.1:5000**.
 
-### 4. Frontend (Next.js)
+### 4. Frontend
 
-In a **second terminal**, from the project root:
+New terminal, from project root:
 
 ```bash
 npm install
@@ -150,115 +468,101 @@ npm run dev
 
 Open **http://localhost:3000**.
 
-### 5. Production build (frontend only)
+### 5. Verify
 
-```bash
-npm run build
-npm start
-```
-
-The UI build does not start Flask—you still need the backend running for the full wizard.
+- Complete mood → dietary → AI recommendation  
+- Try **Find Ingredients Nearby** with a real city or ZIP  
+- Or choose **Dine out** and search restaurants  
+- Submit feedback on step 6  
 
 ---
 
-## Wizard flow
+## Environment variables
 
-1. **Mood** — Time-based suggestion + free-text craving (quick-pick: spicy).
-2. **Dietary** — Vegan, vegetarian, non-vegetarian, or any (emoji labels).
-3. **Cook or dine** — Prep-time slider + AI recommendation, or “dine out” path.
-4. **Recipe** — Ingredients, instructions, find nearby grocery stores.
-5. **Restaurants** — Search by city/state or ZIP (if dine out).
-6. **Review** — Star rating and feedback.
+| Variable | Required | Where | Purpose |
+|----------|----------|-------|---------|
+| `GOOGLE_GEMINI_API_KEY` | Yes | Flask | Meal recommendations |
+| `GOOGLE_PLACES_API_KEY` | Yes | Flask | Stores, restaurants, geocoding |
+| `NEXT_PUBLIC_FLASK_API_URL` | Yes (prod) | Next | Flask base URL; default `http://127.0.0.1:5000` |
+| `DAILY_AI_CREDIT_LIMIT` | No | Flask | Default `10` |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | No | Next | Only for `/api/decide-dish` |
+
+Template: `.env.local.example`
 
 ---
 
-## API overview (Flask)
+## API reference (Flask)
 
-Base URL: `NEXT_PUBLIC_FLASK_API_URL` (local: `http://127.0.0.1:5000`)
+Base URL: value of `NEXT_PUBLIC_FLASK_API_URL`
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/recommend` | Gemini meal recommendation (uses daily credit) |
-| `POST` | `/api/find-stores` | Grocery or restaurant search (`search_type`: `grocery` \| `restaurant`) |
-| `GET` | `/api/check-credits` | Remaining AI credits for anonymous user |
-| `POST` | `/api/consume-credit` | Decrement credit after a recommendation |
-| `POST` | `/api/feedback` | Submit review rating and text |
+| `POST` | `/api/recommend` | AI meal + ingredients (consumes daily credit) |
+| `POST` | `/api/find-stores` | `search_type`: `grocery` \| `restaurant` |
+| `GET` | `/api/check-credits` | Remaining AI credits |
+| `POST` | `/api/consume-credit` | Decrement credits after recommendation |
+| `POST` | `/api/feedback` | Rating (1–5) + optional text |
 
-Requests include header `X-CraveClock-User-Id` (UUID stored in the browser).
-
----
-
-## Design system (Vibrant-Minimalist)
-
-| Role | Value |
-|------|--------|
-| Background | `#F9F7F3` (warm stone) |
-| Text | `#2D3748` |
-| Primary (teal) | `#2C7A7B` — main buttons |
-| Highlight (coral) | `#D97757` — “rescue”, appetite CTAs |
-| Cards | Glass: `stone-50/90` + `backdrop-blur-md` |
-| Clock | Low-opacity ambient layer; `stone-400` hands, `red-600` seconds |
+Header: `X-CraveClock-User-Id: <uuid>` (generated in browser).
 
 ---
 
 ## What to commit to GitHub
 
-**Include:**
+**Include:** `src/`, `backend/` (source only), `public/`, `docs/screenshots/` (your images), config files, `package-lock.json`, `.env.local.example`, `README.md`.
 
-- All of `src/`, `backend/` (except generated files), `public/`, config files, `package-lock.json`, `.env.local.example`, `backend/.env.example`, docs.
-
-**Never commit:**
-
-- `.env.local`, `backend/.env`, `node_modules/`, `.next/`, `backend/craveclock.db`, `backend/.venv/`, `backend/__pycache__/`
-
-These are listed in `.gitignore`.
+**Exclude:** `.env.local`, `node_modules/`, `.next/`, `backend/craveclock.db`, `backend/.venv/`, `__pycache__/`.
 
 ---
 
 ## Deployment (planned)
 
-Recommended for a public demo:
+| Service | Host | Notes |
+|---------|------|--------|
+| Frontend | **Vercel** | Set `NEXT_PUBLIC_FLASK_API_URL` |
+| Backend | **Render** | `pip install`, `init_db`, `gunicorn`; add Vercel URL to CORS |
 
-1. **Render** — Flask + SQLite (`init_db.py` on first deploy).
-2. **Vercel** — Next.js; set `NEXT_PUBLIC_FLASK_API_URL` to your Render URL.
-3. Update **Flask CORS** in `backend/app.py` to allow your Vercel domain.
+**Order:** deploy Flask → copy URL → deploy Vercel → test end-to-end.
 
-Deploy **backend first**, then frontend. Details will be added in a future `DEPLOY.md` or wiki.
+**Live demo URL (add when ready):** [YOUR_VERCEL_URL](YOUR_VERCEL_URL)
 
 ---
 
 ## Troubleshooting
 
-| Issue | What to check |
-|-------|----------------|
-| “Cannot reach the CraveClock backend” | Flask running? `NEXT_PUBLIC_FLASK_API_URL` correct? |
-| No stores/restaurants for valid ZIP/city | Places + **Geocoding** APIs enabled on the same key; Flask logs on Render/local |
-| Daily limit message | Expected after credits exhausted; resets per user per day |
-| CORS errors in production | Add your frontend origin to `CORS(...)` in `backend/app.py` |
-| `Database not found` | Run `python init_db.py` in `backend/` |
+| Symptom | Check |
+|---------|--------|
+| Cannot reach backend | Flask running? Correct `NEXT_PUBLIC_FLASK_API_URL`? |
+| No stores/restaurants | Geocoding + Places APIs enabled on same key |
+| CORS error in production | Add `https://your-app.vercel.app` to `CORS(...)` in `backend/app.py` |
+| Daily limit message | Expected; credits reset per user per day |
+| Database not found | Run `python init_db.py` in `backend/` |
+| Broken images in README | File paths must match `docs/screenshots/*.png` |
 
 ---
 
-## Scripts reference
+## Roadmap & author
 
-| Command | Location | Purpose |
-|---------|----------|---------|
-| `npm run dev` | Root | Start Next.js dev server |
-| `npm run build` | Root | Production build |
-| `npm run lint` | Root | ESLint |
-| `python app.py` | `backend/` | Start Flask (debug) |
-| `python init_db.py` | `backend/` | Initialize SQLite |
+### Possible next steps
+
+- [ ] Live deployment (Vercel + Render) and demo link in README  
+- [ ] Custom domain  
+- [ ] Open Graph image for LinkedIn link previews  
+- [ ] Migrate SQLite → hosted Postgres for scale  
+- [ ] Single-platform Next.js API (optional refactor)  
+
+### Author
+
+**Tanmay Kulkarni** — *CraveClock*
+
+Built as a portfolio and marketing piece: a one-of-a-kind meal decision experience combining ambient UI, AI, and real-world place search.
+
+- **GitHub:** [Your repository](https://github.com/YOUR_USERNAME/CraveClock)  
+- **LinkedIn:** [Add your profile](YOUR_LINKEDIN_URL)  
+- **Live demo:** [Add when deployed](YOUR_LIVE_DEMO_URL)  
 
 ---
 
-## License
-
-This project is provided as a portfolio / marketing demo. Add a license file (e.g. MIT) if you open-source it publicly.
-
----
-
-## Author
-
-**CraveClock** — *Tired to decide what to eat? Don’t worry, CraveClock has come to your rescue.*
-
-For questions, issues, or collaboration, open a GitHub issue or reach out via LinkedIn when you share the live demo.
+<p align="center">
+  <sub>CraveClock — Don’t worry, we’ve come to your rescue.</sub>
+</p>
