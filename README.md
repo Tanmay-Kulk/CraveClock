@@ -269,8 +269,8 @@ mkdir -p docs/screenshots
 
 ```text
 ┌──────────┐    ┌──────────┐    ┌───────────────┐    ┌─────────────────────┐
-│ 1. Mood  │───▶│ 2. Diet  │───▶│ 3. Time /     │───▶│ 4. Recipe (cook)   │
-│          │    │          │    │    Dine out   │    │    OR skip to 5      │
+│ 1. Mood  │───▶│ 2. Diet  │───▶│ 3. Time /    │───▶│ 4. Recipe (cook)   │
+│          │    │          │    │    Dine out   │    │    OR skip to 5     │
 └──────────┘    └──────────┘    └───────┬───────┘    └──────────┬──────────┘
                                           │                        │
                          Dine out chosen  │                        │
@@ -374,16 +374,16 @@ Each browser gets a stable UUID (`X-CraveClock-User-Id`). A daily limit (default
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
-│  Next.js (Vercel or localhost:3000)                               │
-│  • pages, components, AmbientMoodClock, MultiStepForm               │
-│  • flask-api.ts → NEXT_PUBLIC_FLASK_API_URL                       │
+│  Next.js (Vercel or localhost:3000)                              │
+│  • pages, components, AmbientMoodClock, MultiStepForm            │
+│  • flask-api.ts → NEXT_PUBLIC_FLASK_API_URL                      │
 └────────────────────────────┬─────────────────────────────────────┘
                              │ REST + X-CraveClock-User-Id
                              ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Flask (Render or localhost:5000)                                 │
-│  • recommend · find-stores · credits · feedback                   │
-│  • SQLite persistence                                             │
+│  Flask (Render or localhost:5000)                                │
+│  • recommend · find-stores · credits · feedback                  │
+│  • SQLite persistence                                            │
 └────────────────────────────┬─────────────────────────────────────┘
                              │
                ┌─────────────┴─────────────┐
