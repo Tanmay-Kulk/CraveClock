@@ -86,67 +86,26 @@ The experience is built around a **Vibrant-Minimalist** design language: warm ne
 
 ## Demo video
 
-> **Add your video here** after you upload to YouTube, LinkedIn, Loom, or Google Drive (public link).
-
-### Option A — Clickable thumbnail (recommended)
-
-Replace `YOUR_VIDEO_URL` and add a thumbnail image at `docs/screenshots/video-thumbnail.png`.
-
-```markdown
-[![Watch the CraveClock demo](./docs/screenshots/video-thumbnail.png)](YOUR_VIDEO_URL)
-```
-
-**Your link:**
-
-🔗 **Demo video:** [Paste your video URL here](YOUR_VIDEO_URL)
+🔗 **Demo video:** [(CLICK_HERE)](https://drive.google.com/file/d/1XI8irsTCCBS2A1-LSOiR-kdNlV60jT7T/view?usp=sharing)
 
 ---
 
-### Option B — Embedded YouTube
-
-Replace `YOUR_YOUTUBE_VIDEO_ID` with the ID from `https://www.youtube.com/watch?v=YOUR_YOUTUBE_VIDEO_ID`
-
-<!-- Uncomment when ready:
-[![CraveClock demo](https://img.youtube.com/vi/YOUR_YOUTUBE_VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=YOUR_YOUTUBE_VIDEO_ID)
--->
-
----
-
-### Option C — Direct link only
+### Direct links to Platforms
 
 | Platform | Link |
 |----------|------|
-| YouTube / Loom / Drive | [Add link](YOUR_VIDEO_URL) |
+| YouTube / Loom / Drive | ([LINK](https://drive.google.com/file/d/1XI8irsTCCBS2A1-LSOiR-kdNlV60jT7T/view?usp=sharing)) |
 | LinkedIn post | [Add link](YOUR_LINKEDIN_POST_URL) |
-
-**Suggested video outline (30–60 seconds):**
-
-1. Hero + ambient clock  
-2. Step 1 mood (time-based suggestion)  
-3. Step 2 dietary choice with icons  
-4. AI recommendation OR dine-out path  
-5. Store/restaurant results  
-6. Review screen  
-
+ 
 ---
 
 ## Screenshots
-
-> **How to add screenshots:** Save PNG or JPG files under `docs/screenshots/` using the filenames below, then commit and push. GitHub will render them automatically.
-
-Create the folder if it does not exist:
-
-```bash
-mkdir -p docs/screenshots
-```
-
----
 
 ### 1. Hero & ambient clock
 
 *Landing view: tagline, CraveClock branding, subtle ticking clock in the background.*
 
-![CraveClock hero and ambient clock](./docs/screenshots/01-hero-ambient-clock.png)
+<img width="1633" height="720" alt="image" src="https://github.com/user-attachments/assets/cd354725-2995-4eec-9f22-e1f75b492d49" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/01-hero-ambient-clock.png
@@ -159,7 +118,8 @@ mkdir -p docs/screenshots
 
 *Daily AI credits and wizard progress bar.*
 
-![Usage tracker and progress](./docs/screenshots/02-credits-progress.png)
+<img width="272" height="143" alt="image" src="https://github.com/user-attachments/assets/e2c3e4d1-7d62-4613-a4c6-6405a81168a2" />
+
 
 <!--
   ADD SCREENSHOT: docs/screenshots/02-credits-progress.png
@@ -171,7 +131,7 @@ mkdir -p docs/screenshots
 
 *Time-based mood suggestion and craving input (e.g. spicy quick-pick).*
 
-![Step 1 Mood](./docs/screenshots/03-step-mood.png)
+<img width="1052" height="651" alt="image" src="https://github.com/user-attachments/assets/e31061f8-47f4-43e7-b95f-c1c530789d7f" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/03-step-mood.png
@@ -183,7 +143,7 @@ mkdir -p docs/screenshots
 
 *Accessible emoji labels: vegetarian, non-veg, etc.*
 
-![Step 2 Dietary](./docs/screenshots/04-step-dietary.png)
+<img width="1062" height="837" alt="image" src="https://github.com/user-attachments/assets/a69e190f-b508-4fd5-8861-8a4958ff0489" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/04-step-dietary.png
@@ -195,7 +155,9 @@ mkdir -p docs/screenshots
 
 *Preparation slider, CraveForm, and dine-out card.*
 
-![Step 3 Cook or dine](./docs/screenshots/05-step-cook-dine.png)
+<img width="1218" height="651" alt="image" src="https://github.com/user-attachments/assets/23c937f3-7cda-4f2e-9d26-073dd715cd09" />
+<img width="1037" height="711" alt="image" src="https://github.com/user-attachments/assets/3d5f9614-1d7e-4674-bd1d-f91c8ede024a" />
+<img width="1025" height="223" alt="image" src="https://github.com/user-attachments/assets/033d33f1-8646-472e-9999-86898d040dc6" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/05-step-cook-dine.png
@@ -207,7 +169,8 @@ mkdir -p docs/screenshots
 
 *Generated recipe, checklist, and find stores flow.*
 
-![Step 4 Recipe output](./docs/screenshots/06-step-recipe.png)
+<img width="1046" height="846" alt="image" src="https://github.com/user-attachments/assets/d7ab4f85-9aa5-47cc-aea5-42f58fac43ec" />
+<img width="918" height="340" alt="image" src="https://github.com/user-attachments/assets/16e622dc-3628-4982-8162-ed69d2c3800a" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/06-step-recipe.png
@@ -219,7 +182,8 @@ mkdir -p docs/screenshots
 
 *Shopping list + store results after location search.*
 
-![Nearby grocery stores](./docs/screenshots/07-step-grocery-stores.png)
+<img width="911" height="360" alt="image" src="https://github.com/user-attachments/assets/8efa0760-17c0-49e7-a889-21a0cad534cb" />
+<img width="907" height="821" alt="image" src="https://github.com/user-attachments/assets/a0b34b09-2071-4dd3-9f56-126708344f23" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/07-step-grocery-stores.png
@@ -231,7 +195,8 @@ mkdir -p docs/screenshots
 
 *Restaurant search by city, state, or ZIP.*
 
-![Step 5 Restaurants](./docs/screenshots/08-step-restaurants.png)
+<img width="1027" height="628" alt="image" src="https://github.com/user-attachments/assets/d38bd702-1439-476d-8517-b6d75251cf70" />
+<img width="985" height="798" alt="image" src="https://github.com/user-attachments/assets/5a176a35-4aef-4d8f-82cd-a21704b7af9e" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/08-step-restaurants.png
@@ -243,22 +208,10 @@ mkdir -p docs/screenshots
 
 *Star rating and feedback form.*
 
-![Step 6 Review](./docs/screenshots/09-step-review.png)
+<img width="777" height="807" alt="image" src="https://github.com/user-attachments/assets/30bfc031-e9b1-4a13-a1c3-244489e34c46" />
 
 <!--
   ADD SCREENSHOT: docs/screenshots/09-step-review.png
--->
-
----
-
-### 10. Mobile view (optional)
-
-*Responsive layout on phone width.*
-
-![CraveClock mobile](./docs/screenshots/10-mobile-hero.png)
-
-<!--
-  ADD SCREENSHOT: docs/screenshots/10-mobile-hero.png
 -->
 
 ---
@@ -524,8 +477,6 @@ Header: `X-CraveClock-User-Id: <uuid>` (generated in browser).
 
 **Order:** deploy Flask → copy URL → deploy Vercel → test end-to-end.
 
-**Live demo URL (add when ready):** [YOUR_VERCEL_URL](YOUR_VERCEL_URL)
-
 ---
 
 ## Troubleshooting
@@ -557,9 +508,9 @@ Header: `X-CraveClock-User-Id: <uuid>` (generated in browser).
 
 Built as a portfolio and marketing piece: a one-of-a-kind meal decision experience combining ambient UI, AI, and real-world place search.
 
-- **GitHub:** [Your repository](https://github.com/YOUR_USERNAME/CraveClock)  
-- **LinkedIn:** [Add your profile](YOUR_LINKEDIN_URL)  
-- **Live demo:** [Add when deployed](YOUR_LIVE_DEMO_URL)  
+- **GitHub:** [Repository Link](https://github.com/Tanmay-Kulk/CraveClock)  
+- **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/tanmaykulk/) 
+- **Live demo:** [Will be Added when deployed completely](YOUR_LIVE_DEMO_URL)  
 
 ---
 
